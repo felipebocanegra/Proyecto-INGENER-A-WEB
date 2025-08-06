@@ -1,0 +1,148 @@
+Aplicación Web para la Gestión de Consultorios Dentales: Sonrisa Vital
+Descripción del Proyecto
+Este proyecto es una propuesta de aplicación web integral diseñada para modernizar y optimizar la gestión operativa del "Consultorio Dental Sonrisa Vital". Su objetivo principal es transformar los procesos manuales actuales de administración de citas y manejo de expedientes de pacientes, resolviendo ineficiencias como errores humanos, lentitud en la búsqueda de información y el consumo de tiempo en tareas repetitivas.
+
+La aplicación busca automatizar tareas críticas y digitalizar completamente la información, lo que se espera que reduzca errores, agilice procesos administrativos y mejore la capacidad del consultorio para gestionar un volumen creciente de pacientes de manera efectiva, elevando la calidad de la atención y la comunicación.
+
+Características Principales
+Sistema de Gestión de Citas Optimizado: Agenda digital avanzada con prevención de solapamientos, programación eficiente y portal de solicitudes de citas en línea para pacientes.
+
+Gestión Digital de Expedientes de Pacientes: Acceso rápido y seguro a historiales clínicos completos, con funciones de búsqueda y filtrado.
+
+Recordatorios de Citas Automatizados: Envío automático de recordatorios vía WhatsApp, SMS o correo electrónico para reducir ausencias.
+
+Paneles de Usuario Diferenciados: Interfaces personalizadas para Administradores, Dentistas y Pacientes, mejorando la comunicación y la eficiencia.
+
+Arquitectura y Tecnologías
+El proyecto se construirá sobre una arquitectura robusta, escalable y mantenible, utilizando las siguientes tecnologías de vanguardia:
+
+Frontend:
+
+React 19+ & Next.js: Interfaz de usuario moderna y reactiva con renderizado en el servidor (SSR) para rendimiento y SEO.
+
+Tailwind CSS: Framework de CSS para un diseño rápido, consistente y totalmente responsivo (en combinación con Sass/SCSS para casos específicos).
+
+TypeScript: Tipado estático para todo el código, mejorando la calidad y mantenibilidad.
+
+Zustand: Gestor de estado minimalista para el cliente.
+
+React Query (TanStack Query): Para la gestión eficiente de datos del servidor (obtención, cacheo, actualización).
+
+Vitest & React Testing Library: Para pruebas unitarias y de integración.
+
+Playwright: Para pruebas de extremo a extremo (E2E).
+
+Optimización: Code splitting y Lazy Loading para mejorar el rendimiento.
+
+Backend:
+
+Node.js & NestJS: Framework modular y escalable para la lógica del servidor, escrito en TypeScript.
+
+GraphQL API: API eficiente que permite a los clientes solicitar exactamente los datos que necesitan, optimizando la comunicación.
+
+JWT (JSON Web Tokens): Para autenticación y autorización segura de rutas.
+
+Bases de Datos:
+
+PostgreSQL (SQL): Para datos estructurados y relacionales (citas, usuarios).
+
+MongoDB (NoSQL): Para expedientes clínicos flexibles y semi-estructurados.
+
+Redis (NoSQL): Para caché de alta velocidad y gestión de sesiones.
+
+Infraestructura y Herramientas de Desarrollo:
+
+Docker & Docker Compose: Contenedorización de todos los servicios para un entorno consistente.
+
+Git & Git Flow: Control de versiones y flujo de trabajo colaborativo.
+
+VS Code: Editor de código con extensiones recomendadas para el desarrollo.
+
+Requisitos del Sistema
+Antes de comenzar, asegúrate de tener instalado lo siguiente:
+
+Git: Versión 2.0.0 o superior.
+
+Docker Desktop: Incluye Docker Engine y Docker Compose.
+
+Node.js: (Se instalará implícitamente con los proyectos Next.js y NestJS, pero es bueno tener una versión LTS).
+
+Instalación y Configuración
+Sigue estos pasos para configurar y levantar el entorno de desarrollo completo:
+
+Clonar el Repositorio:
+
+git clone https://github.com/tu-usuario/tu-repositorio.git
+cd tu-repositorio # Navega a la carpeta raíz del proyecto
+
+(Reemplaza https://github.com/tu-usuario/tu-repositorio.git con la URL real de tu repositorio).
+
+Inicializar Git Flow (Opcional, pero recomendado):
+
+git flow init
+
+Sigue las indicaciones predeterminadas. Esto configurará las ramas main, develop, etc.
+
+Configurar Variables de Entorno:
+Dentro de las carpetas frontend y backend, crea archivos .env basados en los ejemplos (.env.example si existen) con las configuraciones necesarias para las bases de datos y otras claves de API.
+
+Levantar el Entorno con Docker Compose:
+Desde la raíz del proyecto (la carpeta tu-repositorio), ejecuta:
+
+docker compose up -d
+
+Este comando construirá las imágenes de Docker (si es la primera vez) y levantará todos los servicios (frontend, backend, bases de datos) en segundo plano.
+
+Verificar Servicios:
+Puedes verificar que los contenedores están corriendo con:
+
+docker ps
+
+Uso de la Aplicación
+Una vez que todos los servicios estén en funcionamiento:
+
+Frontend: La aplicación web estará accesible en tu navegador en http://localhost:3000 (o el puerto configurado para el frontend en tu docker-compose.yml).
+
+Backend (GraphQL Playground): El GraphQL Playground (interfaz para probar la API) estará disponible en http://localhost:3001/graphql (o el puerto configurado para el backend).
+
+Flujo de Trabajo Git Flow
+Este proyecto sigue el flujo de trabajo Git Flow para la gestión de ramas:
+
+main: Rama de producción, siempre estable.
+
+develop: Rama de integración para nuevas características.
+
+feature/<nombre-caracteristica>: Ramas para el desarrollo de nuevas funcionalidades (creadas desde develop).
+
+release/<version>: Ramas para preparar nuevas versiones de producción (desde develop).
+
+hotfix/<nombre-hotfix>: Ramas para correcciones rápidas en producción (desde main).
+
+Estructura del Proyecto
+tu-repositorio/
+├── frontend/             # Aplicación React/Next.js
+│   ├── public/
+│   ├── src/
+│   ├── .env
+│   ├── package.json
+│   └── ...
+├── backend/              # Aplicación Node.js/NestJS
+│   ├── src/
+│   ├── .env
+│   ├── package.json
+│   └── ...
+├── docker-compose.yml    # Definición de servicios Docker
+├── .gitignore            # Archivos y carpetas a ignorar por Git
+└── README.md             # Este archivo
+
+Contribuciones
+Las contribuciones son bienvenidas. Por favor, sigue el flujo de trabajo Git Flow y las convenciones de código.
+
+Licencia
+[Define tu licencia aquí, ej. MIT License]
+
+Autor: FELIPE BOCANEGRA MONTES
+Matrícula: 32545
+Materia: Ingeniería Web
+Ciclo Escolar: Mayo – Agosto 2025
+Campus: Revolución, Monterrey, N. L.

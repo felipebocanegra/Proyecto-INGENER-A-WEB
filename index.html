@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Consultorio Dental Sonrisa Vital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Chosen Palette: Warm Neutrals with Cyan Accent -->
+    <!-- Application Structure Plan: Se ha diseñado una SPA de desplazamiento vertical con secciones temáticas. La navegación es fija en la parte superior, permitiendo al usuario saltar a cualquier sección o explorar de forma lineal. Esta estructura es ideal para contar una historia: se presenta el problema, luego la solución, se detalla la tecnología, se muestran los beneficios y se finaliza con una hoja de ruta. Se eligió este flujo narrativo porque guía al usuario lógicamente a través de la propuesta del proyecto, haciendo que la información compleja sea más digerible y persuasiva. Las interacciones (clics para revelar información, hovers para detalles) mantienen al usuario involucrado. -->
+    <!-- Visualization & Content Choices: 
+        - Problemas Actuales -> Goal: Informar -> Presentation: Tarjetas con iconos y texto. -> Interaction: Sutil efecto hover. -> Justification: Visualmente separa los problemas y los hace fáciles de asimilar. -> Library/Method: HTML/Tailwind.
+        - Soluciones Propuestas -> Goal: Organizar/Informar -> Presentation: Pestañas interactivas. -> Interaction: Clic para cambiar el contenido. -> Justification: Permite explorar cada solución en detalle sin abrumar la pantalla, una forma clásica y efectiva de organizar contenido denso. -> Library/Method: Vanilla JS.
+        - Arquitectura -> Goal: Organizar/Informar -> Presentation: Diagrama visual con cajas y flechas. -> Interaction: Hover para resaltar y mostrar tooltip. -> Justification: Un diagrama visual es mucho más claro que el texto para explicar relaciones técnicas complejas. -> Library/Method: HTML/Tailwind + Vanilla JS.
+        - Beneficios Clave -> Goal: Comparar/Persuadir -> Presentation: Gráfico de barras comparativo. -> Interaction: Animación al cargar, tooltips en hover. -> Justification: Un gráfico de barras es la forma más efectiva de mostrar una comparación directa "antes y después", cuantificando el impacto de la solución. -> Library/Method: Chart.js.
+        - Hoja de Ruta -> Goal: Mostrar Proceso -> Presentation: Línea de tiempo horizontal. -> Interaction: Hover para resaltar. -> Justification: Una línea de tiempo es intuitiva para presentar fases de un proyecto secuencialmente. -> Library/Method: HTML/Tailwind.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f7f4; 
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #0891b2;
+            transition: width 0.3s ease;
+        }
+        .nav-link.active::after, .nav-link:hover::after {
+            width: 100%;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .tab-btn.active {
+            background-color: #0891b2;
+            color: white;
+        }
+        .tech-box:hover .tech-tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 50vh;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 450px;
+            }
+        }
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #0891b2;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 1000;
+        }
+        .notification.show {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <header id="header" class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <!-- Tu logo real aquí. Asegúrate de que la ruta 'images/logo.png' sea correcta. -->
+                    <img src="images/logo.png" alt="Logo Consultorio Sonrisa Vital" class="h-10 w-10 mr-2 rounded-full">
+                    <a href="#" class="text-2xl font-bold text-cyan-700">Sonrisa Vital</a>
+                </div>
+                <div class="hidden md:block">
+                   
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="bg-white py-20 sm:py-28">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900">
+                    
+                    <span class="block text-cyan-600">Consultorio Dental Sonrisa Vital</span>
+
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        
+    
+
+        
+                </div>
+                <div class="max-w-4xl mx-auto">
+                    <div class="mb-8 flex flex-wrap justify-center gap-2 md:gap-4">
+                        <button class="tab-btn active px-4 py-2 text-sm md:text-base font-semibold rounded-lg transition duration-300" data-tab="citas">📅 Gestión de Citas</button>
+                        <button class="tab-btn px-4 py-2 text-sm md:text-base font-semibold rounded-lg transition duration-300" data-tab="expedientes">🗂️ Expedientes Digitales</button>
+                        <button class="tab-btn px-4 py-2 text-sm md:text-base font-semibold rounded-lg transition duration-300" data-tab="recordatorios">🔔 Recordatorios Automáticos</button>
+                        <button class="tab-btn px-4 py-2 text-sm md:text-base font-semibold rounded-lg transition duration-300" data-tab="paneles">👤 Paneles de Usuario</button>
+                    </div>
+                    <div class="bg-slate-50 p-8 rounded-xl shadow-inner">
+                        <div id="citas" class="tab-content active fade-in">
+                            <h3 class="text-2xl font-bold text-cyan-700 mb-3">Sistema de Gestión de Citas</h3>
+                            
+                            
+                            
+                            <!-- Simulación de Gestión de Citas -->
+                            <div class="flex flex-col sm:flex-row items-center gap-4 mb-4">
+                                <label for="appointmentDate" class="text-slate-700 font-medium">Seleccionar Fecha:</label>
+                                <input type="date" id="appointmentDate" class="p-2 border border-slate-300 rounded-md focus:ring-cyan-500 focus:border-cyan-500 flex-grow">
+                            </div>
+                            <div id="availabilityContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                <!-- Horarios simulados se insertarán aquí -->
+                            </div>
+                            <div id="bookingMessage" class="mt-4 p-3 bg-green-100 text-green-800 rounded-md hidden"></div>
+                        </div>
+                        <div id="expedientes" class="tab-content fade-in">
+                            <h3 class="text-2xl font-bold text-cyan-700 mb-3">Gestión Digital de Expedientes</h3>
+                            
+                            
+
+                            <!-- Simulación de Expedientes Digitales -->
+                            <div class="mb-4">
+                                <input type="text" id="patientSearchInput" placeholder="Buscar paciente por nombre..." class="p-2 border border-slate-300 rounded-md w-full focus:ring-cyan-500 focus:border-cyan-500">
+                            </div>
+                            <div id="patientListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <!-- Lista de pacientes simulados se insertará aquí -->
+                            </div>
+                            <div id="patientDetailsModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+                                <div class="bg-white p-6 rounded-lg shadow-xl w-full max-w-md">
+                                    <div class="flex justify-between items-center mb-4">
+                                        <h4 class="text-xl font-bold text-cyan-700" id="modalPatientName"></h4>
+                                        <button id="closePatientModal" class="text-slate-500 hover:text-slate-800 text-2xl font-bold">&times;</button>
+                                    </div>
+                                    <div id="modalPatientDetails" class="text-slate-700">
+                                        <!-- Detalles del paciente se insertarán aquí -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="recordatorios" class="tab-content fade-in">
+                            <h3 class="text-2xl font-bold text-cyan-700 mb-3">Recordatorios de Citas Automatizados</h3>
+                            
+
+                            <!-- Simulación de Recordatorios Automáticos -->
+                            <button id="sendReminderBtn" class="bg-cyan-600 text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-cyan-700 transition-colors transform hover:scale-105">
+                                Enviar Recordatorio Ahora
+                            </button>
+                            <div id="reminderSentMessage" class="mt-4 p-3 bg-green-100 text-green-800 rounded-md hidden">
+                                Recordatorio enviado con éxito al paciente.
+                            </div>
+                       
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        
+                
+                            <div class="hidden md:block relative">
+                                <div class="absolute -left-2 top-1/2 -translate-y-1/2 w-4 h-4 bg-cyan-600 rounded-full"></div>
+                            </div>
+                            <div class="md:pl-8"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-800 text-white">
+        <div class="container mx-auto py-8 px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2025 Propuesta de Desarrollo para Sonrisa Vital. Creado como proyecto de Ingeniería Web.</p>
+            
+    </footer>
+
+    <div id="globalNotification" class="notification"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            const globalNotification = document.getElementById('globalNotification');
+
+            // --- General Navigation and Tab Functionality ---
+            function updateActiveLink() {
+                let index = sections.length;
+                while(--index && window.scrollY + 50 < sections[index].offsetTop) {}
+                
+                navLinks.forEach((link) => link.classList.remove('active'));
+                if (index >= 0 && navLinks[index]) {
+                    navLinks[index].classList.add('active');
+                }
+            }
+
+            updateActiveLink();
+            window.addEventListener('scroll', updateActiveLink);
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const tabId = button.dataset.tab;
+
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === tabId) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+
+            // --- Chart.js for Benefits Section ---
+            const benefitsChartCanvas = document.getElementById('benefitsChart');
+            if (benefitsChartCanvas) {
+                const ctx = benefitsChartCanvas.getContext('2d');
+                const benefitsData = {
+                    labels: ['Tiempo Administrativo (hrs/sem)', 'Tasa de Error en Citas (%)', 'Citas No Asistidas (%)', 'Satisfacción del Paciente (%)'],
+                    datasets: [
+                        {
+                            label: 'Estado Actual (Manual)',
+                            data: [15, 8, 20, 75],
+                            backgroundColor: 'rgba(239, 68, 68, 0.6)',
+                            borderColor: 'rgba(239, 68, 68, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Con Aplicación (Proyectado)',
+                            data: [3, 0.5, 5, 95],
+                            backgroundColor: 'rgba(8, 145, 178, 0.6)',
+                            borderColor: 'rgba(8, 145, 178, 1)',
+                            borderWidth: 1
+                        }
+                    ]
+                };
+
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: benefitsData,
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        indexAxis: 'y',
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: 'Valor (Unidades diversas: horas, %)'
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                            },
+                            title: {
+                                display: true,
+                                text: 'Comparativa de Métricas Clave: Antes y Después',
+                                font: {
+                                    size: 18
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.dataset.label || '';
+                                        if (label) {
+                                            label += ': ';
+                                        }
+                                        if (context.parsed.x !== null) {
+                                            let unit = context.label.includes('hrs') ? ' hrs' : ' %';
+                                            label += context.parsed.x + unit;
+                                        }
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // --- Fade-in Animation on Scroll ---
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+
+            // --- Utility function for showing temporary notifications ---
+            function showNotification(message, type = 'success') {
+                globalNotification.textContent = message;
+                globalNotification.className = 'notification show'; // Reset classes and add 'show'
+                if (type === 'success') {
+                    globalNotification.classList.add('bg-green-600');
+                } else if (type === 'error') {
+                    globalNotification.classList.add('bg-red-600');
+                } else {
+                    globalNotification.classList.add('bg-cyan-600'); // Default for info
+                }
+
+                setTimeout(() => {
+                    globalNotification.classList.remove('show');
+                    globalNotification.classList.remove('bg-green-600', 'bg-red-600', 'bg-cyan-600');
+                }, 3000); // Hide after 3 seconds
+            }
+
+            // --- Simulation for Appointment Management (Gestión de Citas) ---
+            const appointmentDateInput = document.getElementById('appointmentDate');
+            const availabilityContainer = document.getElementById('availabilityContainer');
+            const bookingMessage = document.getElementById('bookingMessage');
+
+            const mockAvailability = {
+                '2025-08-07': ['09:00', '10:30', '14:00', '15:30'],
+                '2025-08-08': ['08:30', '11:00', '16:00'],
+                '2025-08-09': ['09:30', '13:00', '14:30', '17:00'],
+                '2025-08-10': ['10:00', '11:30'],
+                '2025-08-11': ['09:00', '10:00', '11:00', '14:00', '15:00'],
+                '2025-08-12': ['09:30', '11:00', '13:30'],
+                '2025-08-13': ['08:00', '10:00', '12:00', '14:00'],
+            };
+
+            function renderAvailability(selectedDate) {
+                availabilityContainer.innerHTML = '';
+                bookingMessage.classList.add('hidden');
+
+                const slots = mockAvailability[selectedDate] || [];
+
+                if (slots.length === 0) {
+                    availabilityContainer.innerHTML = '<p class="text-slate-600 col-span-full">No hay horarios disponibles para esta fecha.</p>';
+                    return;
+                }
+
+                slots.forEach(time => {
+                    const slotDiv = document.createElement('div');
+                    slotDiv.className = 'bg-white p-4 rounded-lg shadow-sm flex items-center justify-between';
+                    slotDiv.innerHTML = `
+                        <span class="font-semibold text-slate-700">${time}</span>
+                        <button class="book-slot-btn bg-cyan-500 text-white px-4 py-2 rounded-md hover:bg-cyan-600 transition-colors" data-time="${time}">Reservar</button>
+                    `;
+                    availabilityContainer.appendChild(slotDiv);
+                });
+
+                document.querySelectorAll('.book-slot-btn').forEach(button => {
+                    button.addEventListener('click', (event) => {
+                        const time = event.target.dataset.time;
+                        const date = appointmentDateInput.value;
+                        bookingMessage.textContent = `¡Cita para ${date} a las ${time} reservada con éxito!`;
+                        bookingMessage.classList.remove('hidden');
+                        showNotification(`Cita reservada para ${date} a las ${time}.`, 'success');
+                    });
+                });
+            }
+
+            // Set default date to today for initial load
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            const defaultDate = `${year}-${month}-${day}`;
+            appointmentDateInput.value = defaultDate;
+            renderAvailability(defaultDate); // Render for today initially
+
+            appointmentDateInput.addEventListener('change', (event) => {
+                renderAvailability(event.target.value);
+            });
+
+            // --- Simulation for Patient Records (Expedientes Digitales) ---
+            const patientSearchInput = document.getElementById('patientSearchInput');
+            const patientListContainer = document.getElementById('patientListContainer');
+            const patientDetailsModal = document.getElementById('patientDetailsModal');
+            const closePatientModalBtn = document.getElementById('closePatientModal');
+            const modalPatientName = document.getElementById('modalPatientName');
+            const modalPatientDetails = document.getElementById('modalPatientDetails');
+
+            const mockPatients = [
+                { id: 1, name: 'Ana García', lastVisit: '2025-07-15', nextAppointment: '2025-09-01', notes: 'Limpieza y revisión general. Sin novedades. Recomendado flúor.', allergies: 'Ninguna', treatments: ['Limpieza', 'Revisión'] },
+                { id: 2, name: 'Juan Pérez', lastVisit: '2025-06-20', nextAppointment: '2025-08-25', notes: 'Dolor en molar inferior derecho. Se realizó empaste.', allergies: 'Penicilina', treatments: ['Empaste', 'Radiografía'] },
+                { id: 3, name: 'María López', lastVisit: '2025-07-01', nextAppointment: '2025-08-18', notes: 'Ortodoncia en progreso. Próxima cita para ajuste.', allergies: 'Ninguna', treatments: ['Ortodoncia'] },
+                { id: 4, name: 'Carlos Ruiz', lastVisit: '2025-05-10', nextAppointment: 'N/A', notes: 'Extracción de muela del juicio. Recuperación favorable.', allergies: 'Aspirina', treatments: ['Extracción'] },
+                { id: 5, name: 'Laura Gómez', lastVisit: '2025-07-22', nextAppointment: '2025-09-10', notes: 'Blanqueamiento dental. Cita de seguimiento.', allergies: 'Ninguna', treatments: ['Blanqueamiento'] }
+            ];
+
+            function renderPatientList(searchTerm = '') {
+                patientListContainer.innerHTML = '';
+                const filteredPatients = mockPatients.filter(patient =>
+                    patient.name.toLowerCase().includes(searchTerm.toLowerCase())
+                );
+
+                if (filteredPatients.length === 0) {
+                    patientListContainer.innerHTML = '<p class="text-slate-600 col-span-full">No se encontraron pacientes.</p>';
+                    return;
+                }
+
+                filteredPatients.forEach(patient => {
+                    const patientCard = document.createElement('div');
+                    patientCard.className = 'bg-white p-4 rounded-lg shadow-sm cursor-pointer hover:shadow-md transition-shadow';
+                    patientCard.innerHTML = `
+                        <h4 class="font-bold text-slate-800">${patient.name}</h4>
+                        <p class="text-sm text-slate-600">Última visita: ${patient.lastVisit}</p>
+                        <p class="text-sm text-slate-600">Próxima cita: ${patient.nextAppointment}</p>
+                    `;
+                    patientCard.addEventListener('click', () => showPatientDetails(patient));
+                    patientListContainer.appendChild(patientCard);
+                });
+            }
+
+            function showPatientDetails(patient) {
+                modalPatientName.textContent = patient.name;
+                modalPatientDetails.innerHTML = `
+                    <p><strong>Última Visita:</strong> ${patient.lastVisit}</p>
+                    <p><strong>Próxima Cita:</strong> ${patient.nextAppointment}</p>
+                    <p><strong>Notas:</strong> ${patient.notes}</p>
+                    <p><strong>Alergias:</strong> ${patient.allergies}</p>
+                    <p><strong>Tratamientos:</strong> ${patient.treatments.join(', ')}</p>
+                `;
+                patientDetailsModal.classList.remove('hidden');
+            }
+
+            closePatientModalBtn.addEventListener('click', () => {
+                patientDetailsModal.classList.add('hidden');
+            });
+
+            patientSearchInput.addEventListener('input', (event) => {
+                renderPatientList(event.target.value);
+            });
+
+            renderPatientList(); // Initial render of all patients
+
+            // --- Simulation for Automated Reminders (Recordatorios Automáticos) ---
+            const sendReminderBtn = document.getElementById('sendReminderBtn');
+            const reminderSentMessage = document.getElementById('reminderSentMessage');
+
+            sendReminderBtn.addEventListener('click', () => {
+                reminderSentMessage.classList.remove('hidden');
+                showNotification('¡Recordatorio enviado con éxito!', 'success');
+                setTimeout(() => {
+                    reminderSentMessage.classList.add('hidden');
+                }, 3000); // Hide message after 3 seconds
+            });
+        });
+    </script>
+</body>
+</html>
